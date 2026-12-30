@@ -10,12 +10,12 @@ function check(bool $condition, string $message): void
     echo "PASS: $message\n";
 }
 
-function rejects(PDO $db, string $sql, string $message): void
+function rejects(PDO $db, string $sql, string $message, string $sqlState = '23000', ?int $driverCode = null): void
 {
     try {
         $db->exec($sql);
     } catch (PDOException $e) {
-        check($e->getCode() === '23000', $message);
+        check($e->getCode() === $sqlState && ($driverCode === null || (int) ($e->errorInfo[1] ?? 0) === $driverCode), $message);
         return;
     }
     throw new RuntimeException("Unexpected success: $message");
@@ -51,6 +51,8 @@ $fixtureDigest = catalogDigest();
 check($fixtureDigest['counts'] === ['categories' => 11, 'products' => 7, 'product_categories' => 8], 'manual fixture database counts');
 rejects($db, "INSERT INTO categories(id,parent_id,name,slug,is_visible,sort_order) VALUES (99,NULL,'Duplicate','electronics',1,0)", 'root slug uniqueness');
 rejects($db, "INSERT INTO categories(id,parent_id,name,slug,is_visible,sort_order) VALUES (99,1,'Duplicate','phones',1,0)", 'sibling slug uniqueness');
+rejects($db, "INSERT INTO categories(id,parent_id,name,slug,is_visible,sort_order) VALUES (0,NULL,'Zero','zero',1,0)", 'category ID must be positive', 'HY000', 3819);
+rejects($db, "INSERT INTO products(id,sku,name,is_published,updated_at) VALUES (0,'ZERO-ID','Zero',1,'2027-01-01 00:00:00')", 'product ID must be positive', 'HY000', 3819);
 rejects($db, 'INSERT INTO product_categories VALUES (1,1)', 'duplicate association');
 rejects($db, 'INSERT INTO product_categories VALUES (999,1)', 'product foreign key');
 replaceCatalog($db, $fixture['categories'], $fixture['products'], $fixture['associations']);

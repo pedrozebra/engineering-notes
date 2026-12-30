@@ -21,6 +21,7 @@ CREATE TABLE products (
     name VARCHAR(120) NOT NULL,
     is_published BOOLEAN NOT NULL,
     updated_at DATETIME NOT NULL,
+    CONSTRAINT product_id_positive CHECK (id > 0),
     CONSTRAINT product_published_bool CHECK (is_published IN (0, 1)),
     KEY product_published_id (is_published, id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;

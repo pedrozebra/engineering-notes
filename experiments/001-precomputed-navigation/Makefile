@@ -11,7 +11,7 @@ test:
 test-pure:
 	docker compose run --rm --no-deps php php tests/foundation.php --pure
 lint:
-	docker compose run --rm --no-deps php sh -c 'find bin tests -name "*.php" -exec php -l {} \;'
+	docker compose run --rm --no-deps php sh -c 'find bin tests -type f -name "*.php" -exec php -l {} +'
 status:
 	docker compose ps
 down:

@@ -46,7 +46,10 @@ container host. Run from this experiment directory (Make is optional).
 6. Stop with `docker compose down`. Only if you explicitly want to delete this
    experiment's catalog volume, use `docker compose down -v`; this destroys its
    synthetic data. Changing schema or initial DB credentials requires a clean
-   dedicated volume (or an explicit migration in a later milestone).
+   dedicated volume (or an explicit migration). For a volume initialized before
+   the M01 positive-product-ID fix, validate against a new, isolated Compose
+   project/volume rather than deleting the existing one. The init SQL is not
+   re-executed on an existing data directory.
 
 Make aliases: make up, make seed PROFILE=small SEED=20270101, make test,
 make test-pure, make lint, make down. For actual local runs record Docker and
