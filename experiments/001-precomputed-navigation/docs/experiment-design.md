@@ -1,7 +1,6 @@
 # Experiment design
 
-Status: proposed design for experiment 001. No implementation or measured evidence
-exists. See the [methodology](methodology.md) and [acceptance criteria](acceptance-criteria.md).
+Status: M01 foundation implemented; runtime validation and measured evidence remain pending. See the [methodology](methodology.md) and [acceptance criteria](acceptance-criteria.md).
 
 ## Question and scope
 
@@ -16,7 +15,7 @@ categories without eligible products must be excluded. All inputs are synthetic;
 no proprietary code, confidential business rules or real company data may be used.
 
 The precise meanings of eligibility, inherited visibility and hierarchical counts
-remain open below. They must be resolved with examples before implementation.
+are resolved in the [foundation decisions](foundation-decisions.md).
 
 ## Proposed dataset and model
 
@@ -34,8 +33,7 @@ record counts and a stable logical-data checksum so regeneration can be verified
 
 The proposed relational model has `categories`, `products` and `product_categories`.
 Categories reference their parent; products and categories have a many-to-many
-relationship. Use InnoDB, foreign keys and appropriate indexes. Schema, constraints,
-query plans and index choices belong to later implementation milestones.
+relationship. Use InnoDB, foreign keys and appropriate indexes. Schema and initial indexes are introduced in M01; query plans and index usefulness will be evaluated in M02.
 
 ## Compared implementations
 
@@ -63,7 +61,7 @@ PHP 8.5, MySQL 8.4 LTS, Redis, Nginx, Docker Compose, Composer, PDO, PHPUnit and
 are proposed, not verified or finalized dependency versions. M01 must verify exact
 versions, compatibility and container image availability, and pin the selected
 versions. Avoid a PHP framework unless a documented experimental requirement
-justifies it. M00 introduces no schema, containers or application code.
+justifies it. M01 selects exact image tags; see [foundation decisions](foundation-decisions.md) for runtime verification limitations.
 
 ## Reliability questions
 
@@ -91,8 +89,7 @@ durability, a consistent database snapshot, freshness or availability guarantees
 
 ## Open design decisions
 
-Resolve functional semantics in M01 with small, explicit expected-output examples.
-Record later operational choices before the relevant implementation or measurement.
+O01–O06 are design-resolved in [foundation decisions](foundation-decisions.md); O06 executable validation is pending. O07–O10 remain open. Record later operational choices before the relevant implementation or measurement.
 
 | ID | Decision to resolve | Required by |
 |---|---|---|
