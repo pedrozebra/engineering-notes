@@ -1,0 +1,25 @@
+{
+    "name": "pedrozebra/precomputed-navigation",
+    "description": "Independent DemoCommerce navigation experiment",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "~8.5.0",
+        "ext-pdo": "*",
+        "ext-pdo_mysql": "*",
+        "ext-json": "*"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "12.5.52"
+    },
+    "autoload": {
+        "psr-4": {"EngineeringNotes\\Navigation\\": "src/"}
+    },
+    "autoload-dev": {
+        "psr-4": {"EngineeringNotes\\Navigation\\Tests\\": "tests/"}
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": false
+    }
+}
