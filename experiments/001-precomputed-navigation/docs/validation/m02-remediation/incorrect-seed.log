@@ -1,0 +1,8 @@
+ Container engineering-notes-001-m02-remediation-php-run-6539a0be8320 Creating 
+ Container engineering-notes-001-m02-remediation-php-run-6539a0be8320 Created 
+PHP Fatal error:  Uncaught InvalidArgumentException: Generation counts do not match profile/seed in /experiment/tests/DatasetProvenance.php:29
+Stack trace:
+#0 /experiment/bin/diagnose-runtime.php(23): EngineeringNotes\Navigation\Tests\DatasetProvenance::fromJson('{"profile": "sm...')
+#1 {main}
+  thrown in /experiment/tests/DatasetProvenance.php on line 29
+

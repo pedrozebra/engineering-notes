@@ -1,0 +1,26 @@
+ Container engineering-notes-001-m02-remediation-php-run-e18da3c52dde Creating 
+ Container engineering-notes-001-m02-remediation-php-run-e18da3c52dde Created 
+{
+    "profile": "small",
+    "seed": 20270101,
+    "dataset": {
+        "revision": "27",
+        "counts": {
+            "categories": 100,
+            "products": 10000,
+            "product_categories": 12541
+        },
+        "sha256": "25e1ff8e036e0f98bac9a44e482625b70ff30869f081eb0e36a2617850024d99"
+    },
+    "revision": "27",
+    "reference_revision": "27",
+    "menu_sha256": "38c2c9ee37809087a10082e82a4332c127508640518ec182d9b39b252b9a69cc",
+    "menu_bytes": 8594,
+    "reference_byte_equivalent": true,
+    "alternative_sql_byte_equivalent": true,
+    "select_queries": 3,
+    "mysql_com_select_delta": 3,
+    "preliminary_cli_generation_ms": 61.819509,
+    "php_peak_allocated_bytes": 4194304,
+    "memory_limit": "256M"
+}

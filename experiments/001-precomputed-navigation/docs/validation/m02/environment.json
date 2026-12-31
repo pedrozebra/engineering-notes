@@ -1,0 +1,41 @@
+{
+  "base_main": "01b33c06999dce115647448cd5f329f6d99d7f6d",
+  "implementation_commit": "15bf2aa6fc6c7b9ce7c0de572b32327ce25ab6e7",
+  "date_start": "2026-12-31T14:25:51+00:00",
+  "date_end": "2026-12-31T14:47:05+00:00",
+  "environment": "Ubuntu 22.04.5 / WSL2 / Docker Desktop 4.87.0; Docker 29.7.2; Compose 5.4.0; linux/amd64",
+  "cpu_model": "Intel(R) Core(TM) i7-8750H CPU @ 2.20GHz",
+  "logical_cpus": 12,
+  "wsl_memory_bytes": 16696664064,
+  "php_runtime": "8.5.14",
+  "mysql_runtime": "8.4.13",
+  "composer": "2.11.4",
+  "phpunit": "12.5.52",
+  "unzip": "6.0-29+deb13u1",
+  "php_ini_memory_limit": "256M",
+  "resource_limits": {
+    "php": "2 CPU / 1 GiB",
+    "mysql": "2 CPU / 2 GiB",
+    "redis": "1 CPU / 256 MiB",
+    "nginx": "1 CPU / 128 MiB"
+  },
+  "validation_project": "engineering-notes-001-m02-validation",
+  "http_port": 18083,
+  "source_mount": "Windows C: via WSL; sources read-only with dedicated vendor volume",
+  "storage": "dedicated Docker named MySQL volume",
+  "preservation": {
+    "preexisting_containers": 38,
+    "missing_containers": [],
+    "preexisting_volumes": 48,
+    "missing_volumes": [],
+    "preexisting_networks": 12,
+    "missing_networks": [],
+    "credentials_unchanged": true
+  },
+  "raw_failed_attempts": {
+    "up": 1,
+    "composer-update": 1,
+    "composer-install-locked": 1
+  },
+  "comparison_benchmark": false
+}

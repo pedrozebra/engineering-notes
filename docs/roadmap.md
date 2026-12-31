@@ -1,8 +1,9 @@
 # Roadmap
 
-M00 is merged. M01 introduces the foundation and is pending owner review and
-runtime validation. M02–M09 remain planned; each milestone needs explicit
-assignment before work starts.
+M00 and M01 are merged. M02 implements the runtime baseline and is pending
+independent review. M03–M09 remain planned; each milestone needs explicit
+assignment before work starts. See the experiment's
+[M02 validation record](../experiments/001-precomputed-navigation/docs/m02-validation.md).
 
 | ID | Milestone | Objective and expected deliverables | Dependencies |
 |---|---|---|---|

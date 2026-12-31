@@ -1,0 +1,16 @@
+ Container engineering-notes-001-m02-validation-php-run-e4220ae8dbc7 Creating 
+ Container engineering-notes-001-m02-validation-php-run-e4220ae8dbc7 Created 
+Installing dependencies from lock file (including require-dev)
+Verifying lock file contents can be installed on current platform.
+Package operations: 24 installs, 0 updates, 0 removals
+    Failed to download staabm/side-effects-detector from dist: The zip extension and unzip/7z commands are both missing, skipping.
+Your command-line PHP is using multiple ini files. Run `php --ini` to show them.
+
+In Filesystem.php line 341:
+                                        
+  Could not delete /experiment/vendor:  
+                                        
+
+install [--prefer-source] [--prefer-dist] [--prefer-install PREFER-INSTALL] [--dry-run] [--download-only] [--dev] [--no-suggest] [--no-dev] [--no-security-blocking] [--no-blocking] [--no-autoloader] [--no-progress] [--no-install] [--audit] [--audit-format AUDIT-FORMAT] [-v|vv|vvv|--verbose] [-o|--optimize-autoloader] [-a|--classmap-authoritative] [--strict-psr-autoloader] [--apcu-autoloader] [--apcu-autoloader-prefix APCU-AUTOLOADER-PREFIX] [--ignore-platform-req IGNORE-PLATFORM-REQ] [--ignore-platform-reqs] [--] [<packages>...]
+
+

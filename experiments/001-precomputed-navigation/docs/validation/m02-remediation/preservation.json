@@ -1,0 +1,18 @@
+{
+  "containers": {
+    "pre_existing_preserved": 42,
+    "added": 4
+  },
+  "volumes": {
+    "pre_existing_preserved": 51,
+    "added": 3
+  },
+  "networks": {
+    "pre_existing_preserved": 13,
+    "added": 1
+  },
+  "existing_credentials_unchanged": true,
+  "previous_artifact_checksums_verified": 55,
+  "protected_implementation_and_historical_evidence_diff_empty": true,
+  "validation_services_stopped_with_exit_zero": true
+}

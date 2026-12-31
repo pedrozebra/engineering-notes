@@ -1,0 +1,9 @@
+{
+  "preexisting_containers": 38,
+  "missing_containers": [],
+  "preexisting_volumes": 48,
+  "missing_volumes": [],
+  "preexisting_networks": 12,
+  "missing_networks": [],
+  "credentials_unchanged": true
+}

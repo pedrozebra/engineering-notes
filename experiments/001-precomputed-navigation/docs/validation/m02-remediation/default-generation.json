@@ -1,0 +1,11 @@
+{
+    "profile": "small",
+    "seed": 20270101,
+    "revision": "27",
+    "counts": {
+        "categories": 100,
+        "products": 10000,
+        "product_categories": 12541
+    },
+    "sha256": "25e1ff8e036e0f98bac9a44e482625b70ff30869f081eb0e36a2617850024d99"
+}

@@ -1,0 +1,11 @@
+ Container engineering-notes-001-m02-validation-php-run-80f5f52b3432 Creating 
+ Container engineering-notes-001-m02-validation-php-run-80f5f52b3432 Created 
+{
+    "mode": "success",
+    "get_status": 200,
+    "post_status": 405,
+    "health_status": 200,
+    "body_bytes": 43543,
+    "body_sha256": "fee9dfc780a9db3fd410984d6125be3e591f96cc1561a9f254ec0ecabb8c0fd5",
+    "headers": "HTTP/1.1 200 OK\r\nServer: nginx/1.30.9\r\nDate: Thu, 31 Dec 2026 14:45:03 GMT\r\nContent-Type: application/json; charset=utf-8\r\nTransfer-Encoding: chunked\r\nConnection: keep-alive\r\nCache-Control: no-store\r\nX-Catalog-Revision: 53\r\n\r\n"
+}

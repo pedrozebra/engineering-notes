@@ -1,0 +1,36 @@
+ Container engineering-notes-001-m02-remediation-mysql-1 Running 
+ Container engineering-notes-001-m02-remediation-mysql-1 Waiting 
+ Container engineering-notes-001-m02-remediation-mysql-1 Healthy 
+ Container engineering-notes-001-m02-remediation-php-run-246906554fbd Creating 
+ Container engineering-notes-001-m02-remediation-php-run-246906554fbd Created 
+PHPUnit 12.5.52 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /experiment/phpunit.xml
+
+.................                                                 17 / 17 (100%)
+
+Time: 00:04.772, Memory: 16.00 MB
+
+Diagnostic Provenance (EngineeringNotes\Navigation\Tests\Integration\DiagnosticProvenance)
+ ✔ Matching alternate seed metadata
+ ✔ Committed update between menu and final digest is rejected
+ ✔ Identical reseed with new revision is rejected
+
+Runtime (EngineeringNotes\Navigation\Tests\Integration\Runtime)
+ ✔ Manual oracle and constant query count
+ ✔ Empty catalog
+ ✔ Visible parent with only descendant product
+ ✔ Single category keeps its own nullable image
+ ✔ One product across root and two children is not summed
+ ✔ Hidden assignment does not change visible counts
+ ✔ Unpublished only catalog is empty
+ ✔ Snapshot remains consistent across committed update
+ ✔ Sql failure rolls back reader
+ ✔ Invalid hierarchy is rejected before aggregation and rolled back
+ ✔ Does not commit an existing caller transaction
+ ✔ Http endpoint and health
+ ✔ Http method and invalid catalog responses
+ ✔ Http requests reflect new catalog rather than cache
+
+OK (17 tests, 89 assertions)

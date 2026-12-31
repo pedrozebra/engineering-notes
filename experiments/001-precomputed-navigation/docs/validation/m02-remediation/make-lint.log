@@ -1,0 +1,29 @@
+docker compose run --rm --no-deps php sh -c 'find bin src public tests -type f -name "*.php" -exec php -l {} +'
+ Container engineering-notes-001-m02-remediation-php-run-e5b8b3a67d6a Creating 
+ Container engineering-notes-001-m02-remediation-php-run-e5b8b3a67d6a Created 
+No syntax errors detected in bin/catalog.php
+No syntax errors detected in bin/diagnose-runtime.php
+No syntax errors detected in bin/seed.php
+No syntax errors detected in src/CatalogRepository.php
+No syntax errors detected in src/Database.php
+No syntax errors detected in src/HttpResponse.php
+No syntax errors detected in src/InvalidHierarchy.php
+No syntax errors detected in src/MenuBuilder.php
+No syntax errors detected in src/MenuHttpHandler.php
+No syntax errors detected in src/MenuProviderInterface.php
+No syntax errors detected in src/MenuResult.php
+No syntax errors detected in src/MenuSerializer.php
+No syntax errors detected in src/RuntimeMenuProvider.php
+No syntax errors detected in public/runtime.php
+No syntax errors detected in tests/DatasetProvenance.php
+No syntax errors detected in tests/foundation.php
+No syntax errors detected in tests/http-smoke.php
+No syntax errors detected in tests/Integration/DiagnosticProvenanceTest.php
+No syntax errors detected in tests/Integration/ObservedPdo.php
+No syntax errors detected in tests/Integration/RuntimeTest.php
+No syntax errors detected in tests/ReferenceMenu.php
+No syntax errors detected in tests/RevisionHeader.php
+No syntax errors detected in tests/Unit/DatasetProvenanceTest.php
+No syntax errors detected in tests/Unit/MenuBuilderTest.php
+No syntax errors detected in tests/Unit/MenuHttpHandlerTest.php
+No syntax errors detected in tests/Unit/RevisionHeaderTest.php
