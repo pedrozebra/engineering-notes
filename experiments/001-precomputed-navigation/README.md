@@ -1,7 +1,8 @@
 # 001 - Precomputed Navigation
 
-Status: **M01 foundation implemented, runtime validation pending**. No menu
-provider, cache strategy, worker or benchmark exists yet.
+Status: **M02 runtime baseline implemented; independent review pending**. Only
+approach A exists. Cache-aside, precomputed Redis, workers, static publication and
+the comparative benchmark suite are not implemented.
 
 ## Research question
 
@@ -21,8 +22,10 @@ Correctness and equivalent content must be established before performance compar
 - [Acceptance criteria](docs/acceptance-criteria.md): observable checks for future implementation.
 - [Limitations](docs/limitations.md): anticipated constraints on interpretation.
 
-- [Foundation decisions](docs/foundation-decisions.md): resolved O01–O06,
-  schema, deterministic generation, canonical JSON and selected image tags.
+- [Foundation decisions](docs/foundation-decisions.md): semantics, schema and datasets.
+- [Runtime design](docs/runtime-design.md): architecture, SQL alternatives, indexes,
+  snapshots, HTTP behavior and official references.
+- [M02 validation](docs/m02-validation.md): actual results and raw diagnostic evidence.
 
 ## Setup and reproduction
 
@@ -31,9 +34,15 @@ container host. Run from this experiment directory (Make is optional).
 
 1. Copy `.env.example` to `.env`; set different non-empty local DB passwords.
    Do not commit the file. Set HTTP_PORT if 8080 is occupied.
-2. Run `docker compose config --quiet`, then `docker compose up -d --build --wait`.
+2. Run `mkdir -p vendor` (ignored mountpoint), `docker compose config --quiet`,
+   then `docker compose build`. Install the committed lockfile with
+   `docker compose run --rm --no-deps php composer install --no-interaction --prefer-dist`.
+   Start with `docker compose up -d --wait`. Composer packages live in the project's
+   named `composer-vendor` volume; normal application source mounts are read-only.
 3. Check `docker compose ps` and `curl --fail http://127.0.0.1:8080/health.json`
-   (adjust port if configured). This is only an Nginx health response.
+   (adjust port if configured). This is only an Nginx health response. For isolated
+   validation choose an unused `COMPOSE_PROJECT_NAME` and an available `HTTP_PORT`;
+   do not reuse another experiment's database volume.
 4. Seed: `docker compose run --rm php php bin/seed.php small`.
    Use medium or large and optional integer seed as desired. Seeding **replaces
    all catalog rows in this experiment's database** atomically and updates its
@@ -43,6 +52,12 @@ container host. Run from this experiment directory (Make is optional).
    constraint failures and two clean generations of small. To test medium/large,
    pass `-e TEST_PROFILE=medium` or `-e TEST_PROFILE=large` to compose run.
    The pure subset uses `docker compose run --rm --no-deps php php tests/foundation.php --pure`.
+   M01's foundation executable is unchanged. For M02 run
+   `docker compose run --rm --no-deps php vendor/bin/phpunit --testsuite unit` and
+   `docker compose run --rm php vendor/bin/phpunit --testsuite integration`.
+   Start all services before integration tests: they call the real Nginx/PHP-FPM endpoint.
+   `docker compose run --rm --no-deps php composer validate --strict` and
+   `docker compose run --rm --no-deps php composer check-platform-reqs` check the lock/platform.
 6. Stop with `docker compose down`. Only if you explicitly want to delete this
    experiment's catalog volume, use `docker compose down -v`; this destroys its
    synthetic data. Changing schema or initial DB credentials requires a clean
@@ -51,11 +66,39 @@ container host. Run from this experiment directory (Make is optional).
    project/volume rather than deleting the existing one. The init SQL is not
    re-executed on an existing data directory.
 
-Make aliases: make up, make seed PROFILE=small SEED=20270101, make test,
-make test-pure, make lint, make down. For actual local runs record Docker and
-Compose versions, image digests and `php -v`, `composer --version` inside the PHP
-container. Runtime and digest validation are pending; no test results or timing
-claims are asserted here.
+Make aliases: `make up`, `make install`, `make seed PROFILE=small SEED=20270101`,
+`make test PROFILE=small`, `make test-pure`, `make lint`, `make unit`, `make integration`,
+`make status`, `make down`. `make up` creates the ignored vendor mountpoint.
+PHPUnit is pinned to 12.5.52; all transitive packages are locked. The image adds
+only pinned unzip for Composer archives; required test extensions already exist.
+
+## Runtime endpoint and diagnostics
+
+After seeding, run `curl --fail --include http://127.0.0.1:8080/api/v1/menu/runtime`.
+Every GET recomputes the menu with three data SELECTs in one consistent snapshot.
+The canonical body excludes provenance; `X-Catalog-Revision` carries the revision.
+Responses use `application/json; charset=utf-8` and `Cache-Control: no-store`.
+Unsupported methods return 405; database errors return controlled 503 JSON and
+invalid hierarchies controlled 500 JSON. No runtime cache or fallback exists.
+
+For all three profiles, the following replaces the dedicated synthetic catalog,
+runs the 23 foundation checks (including two generations) and captures diagnostics:
+
+```bash
+for profile in small medium large; do
+  docker compose run --rm -e TEST_PROFILE="$profile" php php tests/foundation.php
+  docker compose exec mysql sh -c 'export MYSQL_PWD="$MYSQL_PASSWORD"; mysql -u navigation navigation -e "ANALYZE TABLE categories,products,product_categories"'
+  docker compose run --rm --no-deps php php bin/diagnose-runtime.php "$profile" --plans
+done
+```
+
+The diagnostic checks an independently implemented streaming reference, records
+digests and PHP peak memory, counts generation SELECTs, and evaluates both SQL
+alternatives with EXPLAIN / EXPLAIN ANALYZE. It is not a benchmark runner. The
+three-SELECT count excludes its reference/plan queries. Do not run catalog writers
+concurrently with profile diagnostics. Actual observations and limitations are in
+[M02 validation](docs/m02-validation.md). Stop services with `docker compose stop
+--timeout 60` when retaining containers and volumes is desired.
 
 ## Working article titles
 
@@ -64,4 +107,4 @@ claims are asserted here.
 
 These titles do not imply a performance conclusion. Follow the repository
 [editorial principles](../../docs/editorial-principles.md) and
-[roadmap](../../docs/roadmap.md). M02 is the next milestone only after M01 owner review and validation.
+[roadmap](../../docs/roadmap.md). M03 requires a separate assignment after M02 review.

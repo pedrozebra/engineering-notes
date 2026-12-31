@@ -1,0 +1,37 @@
+ Container engineering-notes-001-m02-validation-mysql-1 Running 
+ Container engineering-notes-001-m02-validation-mysql-1 Waiting 
+ Container engineering-notes-001-m02-validation-mysql-1 Healthy 
+ Container engineering-notes-001-m02-validation-php-run-8da55587c629 Creating 
+ Container engineering-notes-001-m02-validation-php-run-8da55587c629 Created 
+PASS: small category repeatability
+PASS: small hierarchy depth
+PASS: medium category repeatability
+PASS: medium hierarchy depth
+PASS: large category repeatability
+PASS: large hierarchy depth
+PASS: association repeatability
+PASS: unique associations
+PASS: reserved leaves have no direct assignments
+PASS: canonical fixture encoding
+PASS: manual root count expectation
+PASS: manual fixture database counts
+PASS: root slug uniqueness
+PASS: sibling slug uniqueness
+PASS: category ID must be positive
+PASS: product ID must be positive
+PASS: duplicate association
+PASS: product foreign key
+PASS: fixture digest repeatability
+PASS: dataset cardinality
+PASS: association cardinality
+PASS: database logical digest repeatability
+PASS: revision advances separately from content hash
+{
+    "revision": "44",
+    "counts": {
+        "categories": 100,
+        "products": 10000,
+        "product_categories": 12541
+    },
+    "sha256": "25e1ff8e036e0f98bac9a44e482625b70ff30869f081eb0e36a2617850024d99"
+}

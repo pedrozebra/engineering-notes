@@ -1,8 +1,9 @@
 # Anticipated limitations
 
-This document records expected constraints before implementation. No experiment has
-run, and no performance, consistency, durability or availability guarantee has been
-established. Revise these limitations when evidence becomes available.
+Foundation/runtime correctness tests and preliminary M02 query diagnostics have
+run; see [the validation record](m02-validation.md). No comparative benchmark,
+durability or availability guarantee has been established. These anticipated
+constraints still limit interpretation.
 
 - **Synthetic data:** deterministic catalogs enable reproduction but may not capture
   production skew, correlations, update patterns, image selection or business rules.

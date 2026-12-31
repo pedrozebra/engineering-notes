@@ -1,6 +1,9 @@
 # Experiment design
 
-Status: M01 foundation implemented; runtime validation and measured evidence remain pending. See the [methodology](methodology.md) and [acceptance criteria](acceptance-criteria.md).
+Status: M01 foundation is merged; M02 implements approach A for independent review.
+Correctness and preliminary query diagnostics are recorded in [M02 validation](m02-validation.md).
+Comparative benchmarks remain planned. See the [methodology](methodology.md) and
+[acceptance criteria](acceptance-criteria.md).
 
 ## Question and scope
 
@@ -57,11 +60,9 @@ updates, assess freshness separately from equivalence at a fixed revision.
 
 ## Proposed technologies
 
-PHP 8.5, MySQL 8.4 LTS, Redis, Nginx, Docker Compose, Composer, PDO, PHPUnit and k6
-are proposed, not verified or finalized dependency versions. M01 must verify exact
-versions, compatibility and container image availability, and pin the selected
-versions. Avoid a PHP framework unless a documented experimental requirement
-justifies it. M01 selects exact image tags; see [foundation decisions](foundation-decisions.md) for runtime verification limitations.
+PHP, MySQL, Redis, Nginx, Docker Compose, Composer and PDO were selected in M01.
+M02 pins PHPUnit and records actual versions and image digests in [validation](m02-validation.md).
+k6 and the benchmark environment remain deferred to M05. No framework is used.
 
 ## Reliability questions
 
@@ -89,7 +90,9 @@ durability, a consistent database snapshot, freshness or availability guarantees
 
 ## Open design decisions
 
-O01–O06 are design-resolved in [foundation decisions](foundation-decisions.md); O06 executable validation is pending. O07–O10 remain open. Record later operational choices before the relevant implementation or measurement.
+O01–O06 are resolved in [foundation decisions](foundation-decisions.md); executable
+validation is recorded for M02. O07–O10 remain open for the later approaches.
+Runtime snapshot and HTTP behavior are documented in [runtime design](runtime-design.md).
 
 | ID | Decision to resolve | Required by |
 |---|---|---|

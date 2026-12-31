@@ -1,0 +1,36 @@
+ Container engineering-notes-001-m02-validation-php-run-6474b9bd3b09 Creating 
+ Container engineering-notes-001-m02-validation-php-run-6474b9bd3b09 Created 
+PHPUnit 12.5.52 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /experiment/phpunit.xml
+
+..............Runtime menu generation failed: PDOException
+.Runtime menu generation failed: EngineeringNotes\Navigation\InvalidHierarchy
+.Runtime menu generation failed: RuntimeException
+.                                                 17 / 17 (100%)
+
+Time: 00:00.033, Memory: 14.00 MB
+
+Menu Builder (EngineeringNotes\Navigation\Tests\Unit\MenuBuilder)
+ ✔ Empty catalog
+ ✔ Sorting and pruning preserve ancestors
+ ✔ Hidden ancestor suppresses whole subtree
+ ✔ Four levels
+ ✔ Canonical bytes and no newline
+ ✔ Invalid hierarchy is rejected with data set "self parent"
+ ✔ Invalid hierarchy is rejected with data set "cycle without roots"
+ ✔ Invalid hierarchy is rejected with data set "missing parent"
+ ✔ Invalid hierarchy is rejected with data set "excessive depth"
+ ✔ Invalid hierarchy is rejected with data set "invalid hidden branch"
+ ✔ Invalid hierarchy is rejected with data set "duplicate ID"
+ ✔ Invalid hierarchy is rejected with data set "nonpositive ID"
+
+Menu Http Handler (EngineeringNotes\Navigation\Tests\Unit\MenuHttpHandler)
+ ✔ Get returns canonical body and separate provenance
+ ✔ Unsupported method does not generate
+ ✔ Errors do not expose exception details with data set "database"
+ ✔ Errors do not expose exception details with data set "hierarchy"
+ ✔ Errors do not expose exception details with data set "unexpected"
+
+OK (17 tests, 32 assertions)

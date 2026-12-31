@@ -1,0 +1,14 @@
+ Container engineering-notes-001-m02-validation-php-run-094d402a11d2 Creating 
+ Container engineering-notes-001-m02-validation-php-run-094d402a11d2 Created 
+Checking platform requirements for packages in the vendor dir
+ext-dom       20031129   success 
+ext-filter    8.5.14     success 
+ext-json      8.5.14     success 
+ext-libxml    8.5.14     success 
+ext-mbstring  8.5.14     success 
+ext-pdo       8.5.14     success 
+ext-pdo_mysql 8.5.14     success 
+ext-phar      8.5.14     success 
+ext-tokenizer 8.5.14     success 
+ext-xmlwriter 8.5.14     success 
+php           8.5.14     success 

@@ -1,0 +1,4 @@
+# Preserve raw validation artifacts byte-for-byte, including line endings.
+* -text
+# Tool progress output contains intentional trailing spaces/control characters.
+*.log -whitespace

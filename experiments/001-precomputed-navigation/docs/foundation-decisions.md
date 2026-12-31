@@ -24,8 +24,9 @@ with increasing IDs. Only the isolated experiment database may be replaced.
 The manual fixture is independent of the generator. Electronics contains P1, P2,
 P5, hence count 3, even though P1 appears at three nodes; Phones count 2; Computers
 count 1. Hidden branches, unpublished-only nodes and empty roots are omitted.
-The checked-in expected JSON is a hand-authored oracle for M02, not an actual
-menu response. M01 tests validate fixture loading, encoding and database constraints.
+The checked-in expected JSON remains a hand-authored oracle, independent of the
+implementation. M02 now compares actual runtime output byte for byte with it.
+M01 tests validate fixture loading, encoding and database constraints.
 
 ## O04: deterministic dataset
 
@@ -61,7 +62,8 @@ both. Initial revision zero means empty catalog. Read a revision and data in one
 consistent snapshot; never derive revision from wall-clock times. Later milestones
 must enforce this writer/snapshot contract and record provenance separately from
 the canonical payload; no arbitrary out-of-band writes during runs. M01 implements
-the seed transaction and consistent digest only, not request-side snapshots.
+the seed transaction and consistent digest. M02 adds request-side snapshots; see
+[runtime design](runtime-design.md).
 
 ## O06: environment and sources
 
@@ -73,21 +75,21 @@ Resource ceilings: PHP 2 CPUs/1 GiB, MySQL 2 CPUs/2 GiB, Redis 1 CPU/256 MiB,
 Nginx 1 CPU/128 MiB. These are starting constraints, not tuned settings.
 MySQL data lives in a dedicated named volume. Use a 64-bit Linux container host
 or Docker Desktop with Compose v2; record host and actual image digests on run.
-No registry pulls or executable compatibility checks were possible in the authoring
-environment. The first owner/CI run must verify images and actual versions and
-record digests before claiming runtime validation. Exact tags may be refreshed
-only with documentation and a new validation run.
+M01's original authoring environment could not pull images or run compatibility
+checks. Owner validation subsequently passed all 69 foundation checks. M02 records
+fresh executable validation and actual digests in [its validation record](m02-validation.md).
+Exact tags may be refreshed only with documentation and a new validation run.
 
-M01 uses a dependency-free PHP test executable, so no Composer dependencies or
-lockfile are needed yet. PHPUnit 12.5 documentation confirms PHP 8.3+; select
-and lock the exact PHPUnit release when introducing the M02 suite. Grafana k6
+M01's dependency-free PHP test executable is retained unchanged. M02 adds Composer
+autoloading and PHPUnit 12.5.52 with a committed lockfile. PHPUnit 12.5 documentation
+confirms PHP 8.3+; actual compatibility is verified with PHP 8.5.14. Grafana k6
 1.8.3 is listed by its verified publisher; benchmark image and exact digest
 will be checked when M05 introduces a runner. Neither tool is installed or
-used by M01. No performance conclusions are made.
+used by M01. k6 remains deferred; no comparative performance conclusions are made.
 
 Indexes support parent/order traversal, sibling slug uniqueness, published-product
-filtering and both directions of the junction. Query plans and index usefulness
-must be evaluated in M02; no extra denormalized navigation indexes are introduced.
+filtering and both directions of the junction. M02 evaluates these indexes in
+[runtime design](runtime-design.md) and adds no schema or denormalized index.
 
 Primary references (official listings/documentation consulted):
 - [PHP official image](https://hub.docker.com/_/php) and [tag list](https://github.com/docker-library/docs/blob/master/php/README.md)
@@ -101,5 +103,5 @@ Primary references (official listings/documentation consulted):
 - [PHPUnit 12.5 installation](https://docs.phpunit.de/en/12.5/installation.html)
 - [Grafana k6 image tags](https://hub.docker.com/r/grafana/k6/tags)
 
-O07–O10 remain open for their assigned milestones. No menu provider, caching,
-worker, JSON publication mechanism or benchmark runner is implemented in M01.
+O07–O10 remain open for their assigned milestones. M02 implements the runtime
+provider only; caching, workers, JSON publication and the benchmark runner remain deferred.

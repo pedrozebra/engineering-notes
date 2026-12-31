@@ -1,0 +1,840 @@
+ Container engineering-notes-001-m02-validation-php-run-a13f8838dfa3 Creating 
+ Container engineering-notes-001-m02-validation-php-run-a13f8838dfa3 Created 
+{
+    "profile": "small",
+    "seed": 20270101,
+    "dataset": {
+        "revision": "44",
+        "counts": {
+            "categories": 100,
+            "products": 10000,
+            "product_categories": 12541
+        },
+        "sha256": "25e1ff8e036e0f98bac9a44e482625b70ff30869f081eb0e36a2617850024d99"
+    },
+    "revision": "44",
+    "menu_sha256": "38c2c9ee37809087a10082e82a4332c127508640518ec182d9b39b252b9a69cc",
+    "menu_bytes": 8594,
+    "reference_byte_equivalent": true,
+    "alternative_sql_byte_equivalent": true,
+    "select_queries": 3,
+    "mysql_com_select_delta": 3,
+    "preliminary_cli_generation_ms": 73.642208,
+    "php_peak_allocated_bytes": 4194304,
+    "memory_limit": "256M",
+    "selected_explain": {
+        "query_block": {
+            "select_id": 1,
+            "cost_info": {
+                "query_cost": "32999.76"
+            },
+            "grouping_operation": {
+                "using_temporary_table": true,
+                "using_filesort": true,
+                "cost_info": {
+                    "sort_cost": "20263.75"
+                },
+                "nested_loop": [
+                    {
+                        "table": {
+                            "table_name": "pc",
+                            "access_type": "index",
+                            "possible_keys": [
+                                "PRIMARY",
+                                "category_product"
+                            ],
+                            "key": "PRIMARY",
+                            "used_key_parts": [
+                                "product_id",
+                                "category_id"
+                            ],
+                            "key_length": "8",
+                            "rows_examined_per_scan": 12541,
+                            "rows_produced_per_join": 12541,
+                            "filtered": "100.00",
+                            "using_index": true,
+                            "cost_info": {
+                                "read_cost": "0.25",
+                                "eval_cost": "1254.10",
+                                "prefix_cost": "1254.35",
+                                "data_read_per_join": "195K"
+                            },
+                            "used_columns": [
+                                "product_id",
+                                "category_id"
+                            ]
+                        }
+                    },
+                    {
+                        "table": {
+                            "table_name": "p",
+                            "access_type": "eq_ref",
+                            "possible_keys": [
+                                "PRIMARY",
+                                "product_published_id"
+                            ],
+                            "key": "PRIMARY",
+                            "used_key_parts": [
+                                "id"
+                            ],
+                            "key_length": "4",
+                            "ref": [
+                                "navigation.pc.product_id"
+                            ],
+                            "rows_examined_per_scan": 1,
+                            "rows_produced_per_join": 10131,
+                            "filtered": "80.79",
+                            "cost_info": {
+                                "read_cost": "3135.25",
+                                "eval_cost": "1013.19",
+                                "prefix_cost": "5643.70",
+                                "data_read_per_join": "5M"
+                            },
+                            "used_columns": [
+                                "id",
+                                "is_published"
+                            ],
+                            "attached_condition": "(`navigation`.`p`.`is_published` = 1)"
+                        }
+                    },
+                    {
+                        "table": {
+                            "table_name": "a",
+                            "access_type": "ref",
+                            "possible_keys": [
+                                "<auto_key0>"
+                            ],
+                            "key": "<auto_key0>",
+                            "used_key_parts": [
+                                "descendant_id"
+                            ],
+                            "key_length": "5",
+                            "ref": [
+                                "navigation.pc.category_id"
+                            ],
+                            "rows_examined_per_scan": 2,
+                            "rows_produced_per_join": 20263,
+                            "filtered": "100.00",
+                            "cost_info": {
+                                "read_cost": "5065.94",
+                                "eval_cost": "2026.37",
+                                "prefix_cost": "12736.01",
+                                "data_read_per_join": "316K"
+                            },
+                            "used_columns": [
+                                "ancestor_id",
+                                "descendant_id"
+                            ],
+                            "materialized_from_subquery": {
+                                "using_temporary_table": true,
+                                "dependent": false,
+                                "cacheable": true,
+                                "query_block": {
+                                    "union_result": {
+                                        "using_temporary_table": false,
+                                        "query_specifications": [
+                                            {
+                                                "dependent": false,
+                                                "cacheable": true,
+                                                "query_block": {
+                                                    "select_id": 2,
+                                                    "cost_info": {
+                                                        "query_cost": "2.95"
+                                                    },
+                                                    "table": {
+                                                        "table_name": "visible",
+                                                        "access_type": "ALL",
+                                                        "rows_examined_per_scan": 4,
+                                                        "rows_produced_per_join": 4,
+                                                        "filtered": "100.00",
+                                                        "cost_info": {
+                                                            "read_cost": "2.55",
+                                                            "eval_cost": "0.40",
+                                                            "prefix_cost": "2.95",
+                                                            "data_read_per_join": "64"
+                                                        },
+                                                        "used_columns": [
+                                                            "id",
+                                                            "parent_id"
+                                                        ],
+                                                        "materialized_from_subquery": {
+                                                            "using_temporary_table": true,
+                                                            "dependent": false,
+                                                            "cacheable": true,
+                                                            "query_block": {
+                                                                "union_result": {
+                                                                    "using_temporary_table": false,
+                                                                    "query_specifications": [
+                                                                        {
+                                                                            "dependent": false,
+                                                                            "cacheable": true,
+                                                                            "query_block": {
+                                                                                "select_id": 3,
+                                                                                "cost_info": {
+                                                                                    "query_cost": "1.75"
+                                                                                },
+                                                                                "table": {
+                                                                                    "table_name": "categories",
+                                                                                    "access_type": "ref",
+                                                                                    "possible_keys": [
+                                                                                        "category_parent_order"
+                                                                                    ],
+                                                                                    "key": "category_parent_order",
+                                                                                    "used_key_parts": [
+                                                                                        "parent_id"
+                                                                                    ],
+                                                                                    "key_length": "5",
+                                                                                    "ref": [
+                                                                                        "const"
+                                                                                    ],
+                                                                                    "rows_examined_per_scan": 10,
+                                                                                    "rows_produced_per_join": 1,
+                                                                                    "filtered": "10.00",
+                                                                                    "index_condition": "(`navigation`.`categories`.`parent_id` is null)",
+                                                                                    "cost_info": {
+                                                                                        "read_cost": "0.75",
+                                                                                        "eval_cost": "0.10",
+                                                                                        "prefix_cost": "1.75",
+                                                                                        "data_read_per_join": "1K"
+                                                                                    },
+                                                                                    "used_columns": [
+                                                                                        "id",
+                                                                                        "parent_id",
+                                                                                        "is_visible"
+                                                                                    ],
+                                                                                    "attached_condition": "(`navigation`.`categories`.`is_visible` = 1)"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "dependent": false,
+                                                                            "cacheable": true,
+                                                                            "query_block": {
+                                                                                "select_id": 4,
+                                                                                "recursive": true,
+                                                                                "cost_info": {
+                                                                                    "query_cost": "7.08"
+                                                                                },
+                                                                                "nested_loop": [
+                                                                                    {
+                                                                                        "table": {
+                                                                                            "table_name": "v",
+                                                                                            "access_type": "ALL",
+                                                                                            "rows_examined_per_scan": 2,
+                                                                                            "rows_produced_per_join": 2,
+                                                                                            "filtered": "100.00",
+                                                                                            "cost_info": {
+                                                                                                "read_cost": "2.52",
+                                                                                                "eval_cost": "0.20",
+                                                                                                "prefix_cost": "2.73",
+                                                                                                "data_read_per_join": "32"
+                                                                                            },
+                                                                                            "used_columns": [
+                                                                                                "id",
+                                                                                                "parent_id"
+                                                                                            ],
+                                                                                            "attached_condition": "(`v`.`id` is not null)"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "table": {
+                                                                                            "table_name": "c",
+                                                                                            "access_type": "ref",
+                                                                                            "possible_keys": [
+                                                                                                "category_parent_order"
+                                                                                            ],
+                                                                                            "key": "category_parent_order",
+                                                                                            "used_key_parts": [
+                                                                                                "parent_id"
+                                                                                            ],
+                                                                                            "key_length": "5",
+                                                                                            "ref": [
+                                                                                                "v.id"
+                                                                                            ],
+                                                                                            "rows_examined_per_scan": 14,
+                                                                                            "rows_produced_per_join": 2,
+                                                                                            "filtered": "10.00",
+                                                                                            "cost_info": {
+                                                                                                "read_cost": "1.50",
+                                                                                                "eval_cost": "0.29",
+                                                                                                "prefix_cost": "7.08",
+                                                                                                "data_read_per_join": "4K"
+                                                                                            },
+                                                                                            "used_columns": [
+                                                                                                "id",
+                                                                                                "parent_id",
+                                                                                                "is_visible"
+                                                                                            ],
+                                                                                            "attached_condition": "(`navigation`.`c`.`is_visible` = 1)"
+                                                                                        }
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "dependent": false,
+                                                "cacheable": true,
+                                                "query_block": {
+                                                    "select_id": 7,
+                                                    "recursive": true,
+                                                    "cost_info": {
+                                                        "query_cost": "5.75"
+                                                    },
+                                                    "nested_loop": [
+                                                        {
+                                                            "table": {
+                                                                "table_name": "a",
+                                                                "access_type": "ALL",
+                                                                "rows_examined_per_scan": 4,
+                                                                "rows_produced_per_join": 4,
+                                                                "filtered": "100.00",
+                                                                "cost_info": {
+                                                                    "read_cost": "2.55",
+                                                                    "eval_cost": "0.40",
+                                                                    "prefix_cost": "2.95",
+                                                                    "data_read_per_join": "64"
+                                                                },
+                                                                "used_columns": [
+                                                                    "ancestor_id",
+                                                                    "descendant_id"
+                                                                ],
+                                                                "attached_condition": "(`a`.`descendant_id` is not null)"
+                                                            }
+                                                        },
+                                                        {
+                                                            "table": {
+                                                                "table_name": "v",
+                                                                "access_type": "ref",
+                                                                "possible_keys": [
+                                                                    "<auto_key0>"
+                                                                ],
+                                                                "key": "<auto_key0>",
+                                                                "used_key_parts": [
+                                                                    "parent_id"
+                                                                ],
+                                                                "key_length": "5",
+                                                                "ref": [
+                                                                    "a.descendant_id"
+                                                                ],
+                                                                "rows_examined_per_scan": 2,
+                                                                "rows_produced_per_join": 8,
+                                                                "filtered": "100.00",
+                                                                "cost_info": {
+                                                                    "read_cost": "2.00",
+                                                                    "eval_cost": "0.80",
+                                                                    "prefix_cost": "5.75",
+                                                                    "data_read_per_join": "128"
+                                                                },
+                                                                "used_columns": [
+                                                                    "id",
+                                                                    "parent_id"
+                                                                ],
+                                                                "materialized_from_subquery": {
+                                                                    "sharing_temporary_table_with": {
+                                                                        "select_id": 3
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "selected_analyze": "-> Group aggregate: count(distinct product_categories.product_id)  (actual time=54.2..59.5 rows=72 loops=1)\n    -> Sort: a.ancestor_id  (actual time=53.9..55.1 rows=20134 loops=1)\n        -> Stream results  (cost=30250 rows=195400) (actual time=5.73..48.4 rows=20134 loops=1)\n            -> Nested loop inner join  (cost=30250 rows=195400) (actual time=5.73..44.9 rows=20134 loops=1)\n                -> Nested loop inner join  (cost=5644 rows=10132) (actual time=2.57..24.7 rows=10111 loops=1)\n                    -> Covering index scan on pc using PRIMARY  (cost=1254 rows=12541) (actual time=1.45..4.16 rows=12541 loops=1)\n                    -> Filter: (p.is_published = 1)  (cost=0.25 rows=0.808) (actual time=0.00122..0.00131 rows=0.806 loops=12541)\n                        -> Single-row index lookup on p using PRIMARY (id=pc.product_id)  (cost=0.25 rows=1) (actual time=0.00101..0.00105 rows=1 loops=12541)\n                -> Index lookup on a using <auto_key0> (descendant_id=pc.category_id)  (cost=19.5..19.8 rows=2) (actual time=919e-6..0.00133 rows=1.99 loops=10111)\n                    -> Materialize recursive CTE ancestry  (cost=19.3..19.3 rows=19.3) (actual time=2.23..2.23 rows=243 loops=1)\n                        -> Table scan on visible  (cost=8.98..10.9 rows=3.86) (actual time=1.51..1.53 rows=81 loops=1)\n                            -> Materialize recursive CTE visible  (cost=8.32..8.32 rows=3.86) (actual time=1.51..1.51 rows=81 loops=1)\n                                -> Filter: (categories.is_visible = 1)  (cost=0.85 rows=1) (actual time=0.0186..1.08 rows=8 loops=1)\n                                    -> Index lookup on categories using category_parent_order (parent_id=NULL), with index condition: (categories.parent_id is null)  (cost=0.85 rows=10) (actual time=0.0182..0.0427 rows=10 loops=1)\n                                -> Repeat until convergence\n                                    -> Nested loop inner join  (cost=7.08 rows=2.86) (actual time=0.0102..0.158 rows=36.5 loops=2)\n                                        -> Filter: (v.id is not null)  (cost=2.73 rows=2) (actual time=0.00305..0.0147 rows=40.5 loops=2)\n                                            -> Scan new records on v  (cost=2.73 rows=2) (actual time=0.0024..0.00745 rows=40.5 loops=2)\n                                        -> Filter: (c.is_visible = 1)  (cost=0.821 rows=1.43) (actual time=0.00265..0.00317 rows=0.901 loops=81)\n                                            -> Index lookup on c using category_parent_order (parent_id=v.id)  (cost=0.821 rows=14.3) (actual time=0.00237..0.00277 rows=0.951 loops=81)\n                        -> Repeat until convergence\n                            -> Nested loop inner join  (cost=6.49 rows=15.4) (actual time=0.0048..0.218 rows=81 loops=2)\n                                -> Filter: (a.descendant_id is not null)  (cost=2.95 rows=4) (actual time=0.00175..0.0301 rows=122 loops=2)\n                                    -> Scan new records on a  (cost=2.95 rows=4) (actual time=0.00125..0.0158 rows=122 loops=2)\n                                -> Index lookup on v using <auto_key0> (parent_id=a.descendant_id)  (cost=8.59..8.87 rows=2) (actual time=949e-6..0.00116 rows=0.667 loops=243)\n                                    -> Materialize recursive CTE visible  (cost=8.32..8.32 rows=3.86) (never executed)\n",
+    "alternative_explain": {
+        "query_block": {
+            "select_id": 1,
+            "cost_info": {
+                "query_cost": "39838.77"
+            },
+            "grouping_operation": {
+                "using_temporary_table": true,
+                "using_filesort": true,
+                "cost_info": {
+                    "sort_cost": "25329.69"
+                },
+                "nested_loop": [
+                    {
+                        "table": {
+                            "table_name": "pc",
+                            "access_type": "index",
+                            "possible_keys": [
+                                "PRIMARY",
+                                "category_product"
+                            ],
+                            "key": "PRIMARY",
+                            "used_key_parts": [
+                                "product_id",
+                                "category_id"
+                            ],
+                            "key_length": "8",
+                            "rows_examined_per_scan": 12541,
+                            "rows_produced_per_join": 12541,
+                            "filtered": "100.00",
+                            "using_index": true,
+                            "cost_info": {
+                                "read_cost": "0.25",
+                                "eval_cost": "1254.10",
+                                "prefix_cost": "1254.35",
+                                "data_read_per_join": "195K"
+                            },
+                            "used_columns": [
+                                "product_id",
+                                "category_id"
+                            ]
+                        }
+                    },
+                    {
+                        "table": {
+                            "table_name": "p",
+                            "access_type": "eq_ref",
+                            "possible_keys": [
+                                "PRIMARY",
+                                "product_published_id"
+                            ],
+                            "key": "PRIMARY",
+                            "used_key_parts": [
+                                "id"
+                            ],
+                            "key_length": "4",
+                            "ref": [
+                                "navigation.pc.product_id"
+                            ],
+                            "rows_examined_per_scan": 1,
+                            "rows_produced_per_join": 10131,
+                            "filtered": "80.79",
+                            "cost_info": {
+                                "read_cost": "3135.25",
+                                "eval_cost": "1013.19",
+                                "prefix_cost": "5643.70",
+                                "data_read_per_join": "5M"
+                            },
+                            "used_columns": [
+                                "id",
+                                "is_published"
+                            ],
+                            "attached_condition": "(`navigation`.`p`.`is_published` = 1)"
+                        }
+                    },
+                    {
+                        "table": {
+                            "table_name": "a",
+                            "access_type": "ref",
+                            "possible_keys": [
+                                "<auto_key0>"
+                            ],
+                            "key": "<auto_key0>",
+                            "used_key_parts": [
+                                "descendant_id"
+                            ],
+                            "key_length": "5",
+                            "ref": [
+                                "navigation.pc.category_id"
+                            ],
+                            "rows_examined_per_scan": 2,
+                            "rows_produced_per_join": 25329,
+                            "filtered": "100.00",
+                            "cost_info": {
+                                "read_cost": "6332.42",
+                                "eval_cost": "2532.97",
+                                "prefix_cost": "14509.09",
+                                "data_read_per_join": "395K"
+                            },
+                            "used_columns": [
+                                "ancestor_id",
+                                "descendant_id"
+                            ],
+                            "materialized_from_subquery": {
+                                "using_temporary_table": true,
+                                "dependent": false,
+                                "cacheable": true,
+                                "query_block": {
+                                    "union_result": {
+                                        "using_temporary_table": false,
+                                        "query_specifications": [
+                                            {
+                                                "dependent": false,
+                                                "cacheable": true,
+                                                "query_block": {
+                                                    "select_id": 2,
+                                                    "cost_info": {
+                                                        "query_cost": "2.95"
+                                                    },
+                                                    "table": {
+                                                        "table_name": "visible",
+                                                        "access_type": "ALL",
+                                                        "rows_examined_per_scan": 4,
+                                                        "rows_produced_per_join": 4,
+                                                        "filtered": "100.00",
+                                                        "cost_info": {
+                                                            "read_cost": "2.55",
+                                                            "eval_cost": "0.40",
+                                                            "prefix_cost": "2.95",
+                                                            "data_read_per_join": "64"
+                                                        },
+                                                        "used_columns": [
+                                                            "id",
+                                                            "parent_id"
+                                                        ],
+                                                        "materialized_from_subquery": {
+                                                            "using_temporary_table": true,
+                                                            "dependent": false,
+                                                            "cacheable": true,
+                                                            "query_block": {
+                                                                "union_result": {
+                                                                    "using_temporary_table": false,
+                                                                    "query_specifications": [
+                                                                        {
+                                                                            "dependent": false,
+                                                                            "cacheable": true,
+                                                                            "query_block": {
+                                                                                "select_id": 3,
+                                                                                "cost_info": {
+                                                                                    "query_cost": "1.75"
+                                                                                },
+                                                                                "table": {
+                                                                                    "table_name": "categories",
+                                                                                    "access_type": "ref",
+                                                                                    "possible_keys": [
+                                                                                        "category_parent_order"
+                                                                                    ],
+                                                                                    "key": "category_parent_order",
+                                                                                    "used_key_parts": [
+                                                                                        "parent_id"
+                                                                                    ],
+                                                                                    "key_length": "5",
+                                                                                    "ref": [
+                                                                                        "const"
+                                                                                    ],
+                                                                                    "rows_examined_per_scan": 10,
+                                                                                    "rows_produced_per_join": 1,
+                                                                                    "filtered": "10.00",
+                                                                                    "index_condition": "(`navigation`.`categories`.`parent_id` is null)",
+                                                                                    "cost_info": {
+                                                                                        "read_cost": "0.75",
+                                                                                        "eval_cost": "0.10",
+                                                                                        "prefix_cost": "1.75",
+                                                                                        "data_read_per_join": "1K"
+                                                                                    },
+                                                                                    "used_columns": [
+                                                                                        "id",
+                                                                                        "parent_id",
+                                                                                        "is_visible"
+                                                                                    ],
+                                                                                    "attached_condition": "(`navigation`.`categories`.`is_visible` = 1)"
+                                                                                }
+                                                                            }
+                                                                        },
+                                                                        {
+                                                                            "dependent": false,
+                                                                            "cacheable": true,
+                                                                            "query_block": {
+                                                                                "select_id": 4,
+                                                                                "recursive": true,
+                                                                                "cost_info": {
+                                                                                    "query_cost": "7.08"
+                                                                                },
+                                                                                "nested_loop": [
+                                                                                    {
+                                                                                        "table": {
+                                                                                            "table_name": "v",
+                                                                                            "access_type": "ALL",
+                                                                                            "rows_examined_per_scan": 2,
+                                                                                            "rows_produced_per_join": 2,
+                                                                                            "filtered": "100.00",
+                                                                                            "cost_info": {
+                                                                                                "read_cost": "2.52",
+                                                                                                "eval_cost": "0.20",
+                                                                                                "prefix_cost": "2.73",
+                                                                                                "data_read_per_join": "32"
+                                                                                            },
+                                                                                            "used_columns": [
+                                                                                                "id",
+                                                                                                "parent_id"
+                                                                                            ],
+                                                                                            "attached_condition": "(`v`.`id` is not null)"
+                                                                                        }
+                                                                                    },
+                                                                                    {
+                                                                                        "table": {
+                                                                                            "table_name": "c",
+                                                                                            "access_type": "ref",
+                                                                                            "possible_keys": [
+                                                                                                "category_parent_order"
+                                                                                            ],
+                                                                                            "key": "category_parent_order",
+                                                                                            "used_key_parts": [
+                                                                                                "parent_id"
+                                                                                            ],
+                                                                                            "key_length": "5",
+                                                                                            "ref": [
+                                                                                                "v.id"
+                                                                                            ],
+                                                                                            "rows_examined_per_scan": 14,
+                                                                                            "rows_produced_per_join": 2,
+                                                                                            "filtered": "10.00",
+                                                                                            "cost_info": {
+                                                                                                "read_cost": "1.50",
+                                                                                                "eval_cost": "0.29",
+                                                                                                "prefix_cost": "7.08",
+                                                                                                "data_read_per_join": "4K"
+                                                                                            },
+                                                                                            "used_columns": [
+                                                                                                "id",
+                                                                                                "parent_id",
+                                                                                                "is_visible"
+                                                                                            ],
+                                                                                            "attached_condition": "(`navigation`.`c`.`is_visible` = 1)"
+                                                                                        }
+                                                                                    }
+                                                                                ]
+                                                                            }
+                                                                        }
+                                                                    ]
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "dependent": false,
+                                                "cacheable": true,
+                                                "query_block": {
+                                                    "select_id": 7,
+                                                    "cost_info": {
+                                                        "query_cost": "2.95"
+                                                    },
+                                                    "table": {
+                                                        "table_name": "visible",
+                                                        "access_type": "ALL",
+                                                        "rows_examined_per_scan": 4,
+                                                        "rows_produced_per_join": 3,
+                                                        "filtered": "75.00",
+                                                        "cost_info": {
+                                                            "read_cost": "2.65",
+                                                            "eval_cost": "0.30",
+                                                            "prefix_cost": "2.95",
+                                                            "data_read_per_join": "48"
+                                                        },
+                                                        "used_columns": [
+                                                            "id",
+                                                            "parent_id"
+                                                        ],
+                                                        "attached_condition": "(`visible`.`parent_id` is not null)",
+                                                        "materialized_from_subquery": {
+                                                            "sharing_temporary_table_with": {
+                                                                "select_id": 3
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            },
+                                            {
+                                                "dependent": false,
+                                                "cacheable": true,
+                                                "query_block": {
+                                                    "select_id": 12,
+                                                    "cost_info": {
+                                                        "query_cost": "5.05"
+                                                    },
+                                                    "nested_loop": [
+                                                        {
+                                                            "table": {
+                                                                "table_name": "p",
+                                                                "access_type": "ALL",
+                                                                "rows_examined_per_scan": 4,
+                                                                "rows_produced_per_join": 3,
+                                                                "filtered": "75.00",
+                                                                "cost_info": {
+                                                                    "read_cost": "2.65",
+                                                                    "eval_cost": "0.30",
+                                                                    "prefix_cost": "2.95",
+                                                                    "data_read_per_join": "48"
+                                                                },
+                                                                "used_columns": [
+                                                                    "id",
+                                                                    "parent_id"
+                                                                ],
+                                                                "attached_condition": "((`p`.`parent_id` is not null) and (`p`.`id` is not null))",
+                                                                "materialized_from_subquery": {
+                                                                    "sharing_temporary_table_with": {
+                                                                        "select_id": 3
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "table": {
+                                                                "table_name": "c",
+                                                                "access_type": "ref",
+                                                                "possible_keys": [
+                                                                    "<auto_key0>"
+                                                                ],
+                                                                "key": "<auto_key0>",
+                                                                "used_key_parts": [
+                                                                    "parent_id"
+                                                                ],
+                                                                "key_length": "5",
+                                                                "ref": [
+                                                                    "p.id"
+                                                                ],
+                                                                "rows_examined_per_scan": 2,
+                                                                "rows_produced_per_join": 6,
+                                                                "filtered": "100.00",
+                                                                "cost_info": {
+                                                                    "read_cost": "1.50",
+                                                                    "eval_cost": "0.60",
+                                                                    "prefix_cost": "5.05",
+                                                                    "data_read_per_join": "96"
+                                                                },
+                                                                "used_columns": [
+                                                                    "id",
+                                                                    "parent_id"
+                                                                ],
+                                                                "materialized_from_subquery": {
+                                                                    "sharing_temporary_table_with": {
+                                                                        "select_id": 3
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            },
+                                            {
+                                                "dependent": false,
+                                                "cacheable": true,
+                                                "query_block": {
+                                                    "select_id": 21,
+                                                    "cost_info": {
+                                                        "query_cost": "9.25"
+                                                    },
+                                                    "nested_loop": [
+                                                        {
+                                                            "table": {
+                                                                "table_name": "g",
+                                                                "access_type": "ALL",
+                                                                "rows_examined_per_scan": 4,
+                                                                "rows_produced_per_join": 3,
+                                                                "filtered": "75.00",
+                                                                "cost_info": {
+                                                                    "read_cost": "2.65",
+                                                                    "eval_cost": "0.30",
+                                                                    "prefix_cost": "2.95",
+                                                                    "data_read_per_join": "48"
+                                                                },
+                                                                "used_columns": [
+                                                                    "id",
+                                                                    "parent_id"
+                                                                ],
+                                                                "attached_condition": "((`g`.`parent_id` is not null) and (`g`.`id` is not null))",
+                                                                "materialized_from_subquery": {
+                                                                    "sharing_temporary_table_with": {
+                                                                        "select_id": 3
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "table": {
+                                                                "table_name": "p",
+                                                                "access_type": "ref",
+                                                                "possible_keys": [
+                                                                    "<auto_key0>"
+                                                                ],
+                                                                "key": "<auto_key0>",
+                                                                "used_key_parts": [
+                                                                    "parent_id"
+                                                                ],
+                                                                "key_length": "5",
+                                                                "ref": [
+                                                                    "g.id"
+                                                                ],
+                                                                "rows_examined_per_scan": 2,
+                                                                "rows_produced_per_join": 6,
+                                                                "filtered": "100.00",
+                                                                "cost_info": {
+                                                                    "read_cost": "1.50",
+                                                                    "eval_cost": "0.60",
+                                                                    "prefix_cost": "5.05",
+                                                                    "data_read_per_join": "96"
+                                                                },
+                                                                "used_columns": [
+                                                                    "id",
+                                                                    "parent_id"
+                                                                ],
+                                                                "attached_condition": "(`p`.`id` is not null)",
+                                                                "materialized_from_subquery": {
+                                                                    "sharing_temporary_table_with": {
+                                                                        "select_id": 3
+                                                                    }
+                                                                }
+                                                            }
+                                                        },
+                                                        {
+                                                            "table": {
+                                                                "table_name": "c",
+                                                                "access_type": "ref",
+                                                                "possible_keys": [
+                                                                    "<auto_key0>"
+                                                                ],
+                                                                "key": "<auto_key0>",
+                                                                "used_key_parts": [
+                                                                    "parent_id"
+                                                                ],
+                                                                "key_length": "5",
+                                                                "ref": [
+                                                                    "p.id"
+                                                                ],
+                                                                "rows_examined_per_scan": 2,
+                                                                "rows_produced_per_join": 12,
+                                                                "filtered": "100.00",
+                                                                "cost_info": {
+                                                                    "read_cost": "3.00",
+                                                                    "eval_cost": "1.20",
+                                                                    "prefix_cost": "9.25",
+                                                                    "data_read_per_join": "192"
+                                                                },
+                                                                "used_columns": [
+                                                                    "id",
+                                                                    "parent_id"
+                                                                ],
+                                                                "materialized_from_subquery": {
+                                                                    "sharing_temporary_table_with": {
+                                                                        "select_id": 3
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    ]
+                                                }
+                                            }
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    },
+    "alternative_analyze": "-> Group aggregate: count(distinct product_categories.product_id)  (actual time=52.9..58.5 rows=72 loops=1)\n    -> Sort: a.ancestor_id  (actual time=52.6..53.8 rows=20134 loops=1)\n        -> Stream results  (cost=54096 rows=421196) (actual time=2.08..47.1 rows=20134 loops=1)\n            -> Nested loop inner join  (cost=54096 rows=421196) (actual time=2.07..43.7 rows=20134 loops=1)\n                -> Nested loop inner join  (cost=5644 rows=10132) (actual time=0.145..21 rows=10111 loops=1)\n                    -> Covering index scan on pc using PRIMARY  (cost=1254 rows=12541) (actual time=0.137..2.74 rows=12541 loops=1)\n                    -> Filter: (p.is_published = 1)  (cost=0.25 rows=0.808) (actual time=0.00116..0.00125 rows=0.806 loops=12541)\n                        -> Single-row index lookup on p using PRIMARY (id=pc.product_id)  (cost=0.25 rows=1) (actual time=967e-6..0.001 rows=1 loops=12541)\n                -> Index lookup on a using <auto_key0> (descendant_id=pc.category_id)  (cost=34.2..34.6 rows=2.5) (actual time=829e-6..0.00123 rows=1.99 loops=10111)\n                    -> Materialize union CTE ancestry  (cost=33.9..33.9 rows=41.6) (actual time=1.92..1.92 rows=243 loops=1)\n                        -> Table scan on visible  (cost=8.98..10.9 rows=3.86) (actual time=0.306..0.317 rows=81 loops=1)\n                            -> Materialize recursive CTE visible  (cost=8.32..8.32 rows=3.86) (actual time=0.306..0.306 rows=81 loops=1)\n                                -> Filter: (categories.is_visible = 1)  (cost=0.85 rows=1) (actual time=0.0134..0.0255 rows=8 loops=1)\n                                    -> Index lookup on categories using category_parent_order (parent_id=NULL), with index condition: (categories.parent_id is null)  (cost=0.85 rows=10) (actual time=0.0128..0.0235 rows=10 loops=1)\n                                -> Repeat until convergence\n                                    -> Nested loop inner join  (cost=7.08 rows=2.86) (actual time=0.00515..0.113 rows=36.5 loops=2)\n                                        -> Filter: (v.id is not null)  (cost=2.73 rows=2) (actual time=0.0012..0.00915 rows=40.5 loops=2)\n                                            -> Scan new records on v  (cost=2.73 rows=2) (actual time=900e-6..0.0047 rows=40.5 loops=2)\n                                        -> Filter: (c.is_visible = 1)  (cost=0.821 rows=1.43) (actual time=0.00192..0.00231 rows=0.901 loops=81)\n                                            -> Index lookup on c using category_parent_order (parent_id=v.id)  (cost=0.821 rows=14.3) (actual time=0.00172..0.00201 rows=0.951 loops=81)\n                        -> Filter: (`visible`.parent_id is not null)  (cost=6.53..2.95 rows=3) (actual time=1.18..1.19 rows=73 loops=1)\n                            -> Table scan on visible  (cost=8.98..10.9 rows=3.86) (actual time=800e-6..0.0127 rows=81 loops=1)\n                                -> Materialize recursive CTE visible  (cost=8.32..8.32 rows=3.86) (never executed)\n                        -> Nested loop inner join  (cost=5.61 rows=11.6) (actual time=0.0083..0.1 rows=57 loops=1)\n                            -> Filter: ((p.parent_id is not null) and (p.id is not null))  (cost=6.53..2.95 rows=3) (actual time=0.0045..0.0222 rows=73 loops=1)\n                                -> Table scan on p  (cost=8.98..10.9 rows=3.86) (actual time=0.0023..0.0147 rows=81 loops=1)\n                                    -> Materialize recursive CTE visible  (cost=8.32..8.32 rows=3.86) (never executed)\n                            -> Index lookup on c using <auto_key0> (parent_id=p.id)  (cost=8.6..8.88 rows=2) (actual time=645e-6..811e-6 rows=0.781 loops=73)\n                                -> Materialize recursive CTE visible  (cost=8.32..8.32 rows=3.86) (never executed)\n                        -> Nested loop inner join  (cost=10.4 rows=23.1) (actual time=0.0066..0.164 rows=32 loops=1)\n                            -> Nested loop inner join  (cost=5.05 rows=6) (actual time=0.005..0.108 rows=57 loops=1)\n                                -> Filter: ((g.parent_id is not null) and (g.id is not null))  (cost=6.53..2.95 rows=3) (actual time=0.0028..0.0208 rows=73 loops=1)\n                                    -> Table scan on g  (cost=8.98..10.9 rows=3.86) (actual time=900e-6..0.0132 rows=81 loops=1)\n                                        -> Materialize recursive CTE visible  (cost=8.32..8.32 rows=3.86) (never executed)\n                                -> Filter: (p.id is not null)  (cost=4.44..0.567 rows=2) (actual time=766e-6..980e-6 rows=0.781 loops=73)\n                                    -> Index lookup on p using <auto_key0> (parent_id=g.id)  (cost=8.6..8.88 rows=2) (actual time=626e-6..781e-6 rows=0.781 loops=73)\n                                        -> Materialize recursive CTE visible  (cost=8.32..8.32 rows=3.86) (never executed)\n                            -> Index lookup on c using <auto_key0> (parent_id=p.id)  (cost=8.58..8.85 rows=2) (actual time=607e-6..721e-6 rows=0.561 loops=57)\n                                -> Materialize recursive CTE visible  (cost=8.32..8.32 rows=3.86) (never executed)\n"
+}

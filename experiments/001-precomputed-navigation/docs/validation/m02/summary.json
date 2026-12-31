@@ -1,0 +1,74 @@
+[
+  {
+    "profile": "small",
+    "seed": 20270101,
+    "dataset": {
+      "revision": "54",
+      "counts": {
+        "categories": 100,
+        "products": 10000,
+        "product_categories": 12541
+      },
+      "sha256": "25e1ff8e036e0f98bac9a44e482625b70ff30869f081eb0e36a2617850024d99"
+    },
+    "revision": "54",
+    "menu_sha256": "38c2c9ee37809087a10082e82a4332c127508640518ec182d9b39b252b9a69cc",
+    "menu_bytes": 8594,
+    "select_queries": 3,
+    "mysql_com_select_delta": 3,
+    "preliminary_cli_generation_ms": 327.54292,
+    "php_peak_allocated_bytes": 4194304,
+    "memory_limit": "256M",
+    "foundation_checks": 23,
+    "phpunit_independent_reference_match": true,
+    "http_reference_match": true
+  },
+  {
+    "profile": "medium",
+    "seed": 20270101,
+    "dataset": {
+      "revision": "53",
+      "counts": {
+        "categories": 500,
+        "products": 100000,
+        "product_categories": 124908
+      },
+      "sha256": "f81f92f06fee075321756878b4314c95a78f6c7b3a00d44e88c3b6ad47c95896"
+    },
+    "revision": "53",
+    "menu_sha256": "fee9dfc780a9db3fd410984d6125be3e591f96cc1561a9f254ec0ecabb8c0fd5",
+    "menu_bytes": 43543,
+    "select_queries": 3,
+    "mysql_com_select_delta": 3,
+    "preliminary_cli_generation_ms": 875.809535,
+    "php_peak_allocated_bytes": 4194304,
+    "memory_limit": "256M",
+    "foundation_checks": 23,
+    "phpunit_independent_reference_match": true,
+    "http_reference_match": true
+  },
+  {
+    "profile": "large",
+    "seed": 20270101,
+    "dataset": {
+      "revision": "52",
+      "counts": {
+        "categories": 2000,
+        "products": 1000000,
+        "product_categories": 1249462
+      },
+      "sha256": "b1acbc4a0c93049f2bbdd1067487875afe900bee53f4c0774dcf6c8a56dde7d4"
+    },
+    "revision": "52",
+    "menu_sha256": "9c7f5e452b776aa3a8c264288cf460a38ab2383a2da9470dcb5f31e7e8e05e0c",
+    "menu_bytes": 172587,
+    "select_queries": 3,
+    "mysql_com_select_delta": 3,
+    "preliminary_cli_generation_ms": 3851.93427,
+    "php_peak_allocated_bytes": 4194304,
+    "memory_limit": "256M",
+    "foundation_checks": 23,
+    "phpunit_independent_reference_match": true,
+    "http_reference_match": true
+  }
+]

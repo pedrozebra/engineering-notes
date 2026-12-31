@@ -1,0 +1,4 @@
+/engineering-notes-001-m02-validation-mysql-1 running image=sha256:0f40c58db35a399d5d076e17bbd2adf116136b24a9842dec69fd2b04d9d2e748 cpus=2000000000 memory=2147483648 stopTimeout=60
+/engineering-notes-001-m02-validation-nginx-1 running image=sha256:91597888b05419df8bf0f92175982d7f35769d86391476948c53a55b476ed3ac cpus=1000000000 memory=134217728 stopTimeout=<no value>
+/engineering-notes-001-m02-validation-php-1 running image=sha256:d88c8683d244e42590112ad3870e1fbabddc95f26c17e510a28232b754bb4ac3 cpus=2000000000 memory=1073741824 stopTimeout=<no value>
+/engineering-notes-001-m02-validation-redis-1 running image=sha256:da1be075c2c61220fbfd15482114a689e26cb480eacdd1bb1dc505e2b22d50af cpus=1000000000 memory=268435456 stopTimeout=<no value>

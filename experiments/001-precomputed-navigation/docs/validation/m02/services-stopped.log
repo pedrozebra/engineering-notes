@@ -1,0 +1,5 @@
+NAME                                           IMAGE                                      COMMAND                  SERVICE   CREATED          STATUS                              PORTS
+engineering-notes-001-m02-validation-mysql-1   mysql:8.4.13                               "docker-entrypoint.s…"   mysql     21 minutes ago   Exited (0) Less than a second ago   
+engineering-notes-001-m02-validation-nginx-1   nginx:1.30.9                               "/docker-entrypoint.…"   nginx     21 minutes ago   Exited (0) 2 seconds ago            
+engineering-notes-001-m02-validation-php-1     engineering-notes-001-m02-validation-php   "docker-php-entrypoi…"   php       17 minutes ago   Exited (0) 2 seconds ago            
+engineering-notes-001-m02-validation-redis-1   redis:8.4.10                               "docker-entrypoint.s…"   redis     21 minutes ago   Exited (0) 2 seconds ago            
