@@ -1,0 +1,68 @@
+ Container engineering-notes-001-m02-remediation-php-run-582d4ce99264 Creating 
+ Container engineering-notes-001-m02-remediation-php-run-582d4ce99264 Created 
+PHPUnit 12.5.52 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.5.14
+Configuration: /experiment/phpunit.xml
+
+................................Runtime menu generation failed: PDOException
+.Runtime menu generation failed: EngineeringNotes\Navigation\InvalidHierarchy
+.Runtime menu generation failed: RuntimeException
+...........                     45 / 45 (100%)
+
+Time: 00:08.908, Memory: 16.00 MB
+
+Dataset Provenance (EngineeringNotes\Navigation\Tests\Unit\DatasetProvenance)
+ ✔ Matching generation metadata and revisions
+ ✔ Incorrect provenance is rejected with data set "missing seed"
+ ✔ Incorrect provenance is rejected with data set "incorrect seed"
+ ✔ Incorrect provenance is rejected with data set "string seed"
+ ✔ Incorrect provenance is rejected with data set "negative seed"
+ ✔ Incorrect provenance is rejected with data set "incorrect logical checksum"
+ ✔ Incorrect provenance is rejected with data set "incorrect counts"
+ ✔ Incorrect provenance is rejected with data set "unknown profile"
+ ✔ Incorrect provenance is rejected with data set "invalid revision"
+ ✔ Catalog or diagnostic revision mismatch is rejected with data set "dataset revision changed"
+ ✔ Catalog or diagnostic revision mismatch is rejected with data set "runtime revision changed"
+ ✔ Catalog or diagnostic revision mismatch is rejected with data set "reference revision changed"
+ ✔ Catalog or diagnostic revision mismatch is rejected with data set "dataset content changed"
+ ✔ Catalog or diagnostic revision mismatch is rejected with data set "association counts changed"
+ ✔ Alternate seed requires its own counts and checksum
+ ✔ Generated stream matches previous default seed evidence with data set "small"
+ ✔ Generated stream matches previous default seed evidence with data set "medium"
+ ✔ Generated stream matches previous default seed evidence with data set "large"
+
+Menu Builder (EngineeringNotes\Navigation\Tests\Unit\MenuBuilder)
+ ✔ Empty catalog
+ ✔ Sorting and pruning preserve ancestors
+ ✔ Hidden ancestor suppresses whole subtree
+ ✔ Four levels
+ ✔ Canonical bytes and no newline
+ ✔ Invalid hierarchy is rejected with data set "self parent"
+ ✔ Invalid hierarchy is rejected with data set "cycle without roots"
+ ✔ Invalid hierarchy is rejected with data set "missing parent"
+ ✔ Invalid hierarchy is rejected with data set "excessive depth"
+ ✔ Invalid hierarchy is rejected with data set "invalid hidden branch"
+ ✔ Invalid hierarchy is rejected with data set "duplicate ID"
+ ✔ Invalid hierarchy is rejected with data set "nonpositive ID"
+
+Menu Http Handler (EngineeringNotes\Navigation\Tests\Unit\MenuHttpHandler)
+ ✔ Get returns canonical body and separate provenance
+ ✔ Unsupported method does not generate
+ ✔ Errors do not expose exception details with data set "database"
+ ✔ Errors do not expose exception details with data set "hierarchy"
+ ✔ Errors do not expose exception details with data set "unexpected"
+
+Revision Header (EngineeringNotes\Navigation\Tests\Unit\RevisionHeader)
+ ✔ Case insensitive name and optional whitespace
+ ✔ Missing ambiguous and incorrect values are rejected with data set "5 does not match 52"
+ ✔ Missing ambiguous and incorrect values are rejected with data set "missing"
+ ✔ Missing ambiguous and incorrect values are rejected with data set "empty"
+ ✔ Missing ambiguous and incorrect values are rejected with data set "identical duplicates"
+ ✔ Missing ambiguous and incorrect values are rejected with data set "conflicting duplicates"
+ ✔ Missing ambiguous and incorrect values are rejected with data set "comma list"
+ ✔ Missing ambiguous and incorrect values are rejected with data set "folded continuation"
+ ✔ Missing ambiguous and incorrect values are rejected with data set "malformed field name"
+ ✔ Missing ambiguous and incorrect values are rejected with data set "leading zero is not exact"
+
+OK (45 tests, 61 assertions)

@@ -1,0 +1,10 @@
+PHP 8.5.14 (cli) (built: Dec 19 2026 02:23:31) (NTS)
+Copyright (c) The PHP Group
+Built by https://github.com/docker-library/php
+Zend Engine v4.5.14, Copyright (c) Zend Technologies
+    with Zend OPcache v8.5.14, Copyright (c), by Zend Technologies
+Composer version 2.11.4 2026-12-09 16:36:26
+PHP version 8.5.14 (/usr/local/bin/php)
+Run the "diagnose" command to get more detailed diagnostics output.
+PHPUnit 12.5.52 by Sebastian Bergmann and contributors.
+

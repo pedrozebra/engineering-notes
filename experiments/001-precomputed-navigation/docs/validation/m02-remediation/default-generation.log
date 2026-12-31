@@ -1,0 +1,16 @@
+ Container engineering-notes-001-m02-remediation-mysql-1 Running 
+ Container engineering-notes-001-m02-remediation-mysql-1 Waiting 
+ Container engineering-notes-001-m02-remediation-mysql-1 Healthy 
+ Container engineering-notes-001-m02-remediation-php-run-659c728761d1 Creating 
+ Container engineering-notes-001-m02-remediation-php-run-659c728761d1 Created 
+{
+    "profile": "small",
+    "seed": 20270101,
+    "revision": "27",
+    "counts": {
+        "categories": 100,
+        "products": 10000,
+        "product_categories": 12541
+    },
+    "sha256": "25e1ff8e036e0f98bac9a44e482625b70ff30869f081eb0e36a2617850024d99"
+}

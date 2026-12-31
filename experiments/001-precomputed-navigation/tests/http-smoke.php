@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 use EngineeringNotes\Navigation\Database;
 use EngineeringNotes\Navigation\Tests\ReferenceMenu;
+use EngineeringNotes\Navigation\Tests\RevisionHeader;
 
 require __DIR__ . '/../vendor/autoload.php';
 
@@ -32,10 +33,10 @@ if ($post['status'] !== 405 || $post['body'] !== '{"error":"method_not_allowed"}
 }
 if ($mode === 'success') {
     $reference = ReferenceMenu::read(Database::connect());
-    if ($get['status'] !== 200 || $get['body'] !== $reference['body']
-        || !str_contains($get['headers'], 'X-Catalog-Revision: ' . $reference['revision'])) {
+    if ($get['status'] !== 200 || $get['body'] !== $reference['body']) {
         throw new RuntimeException('HTTP menu differs from independent reference');
     }
+    RevisionHeader::assertMatches($get['headers'], $reference['revision']);
 } elseif ($get['status'] !== 503 || $get['body'] !== '{"error":"menu_unavailable"}') {
     throw new RuntimeException('Database outage response was not controlled');
 }

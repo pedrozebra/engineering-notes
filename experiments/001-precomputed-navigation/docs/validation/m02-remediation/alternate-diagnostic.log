@@ -1,0 +1,26 @@
+ Container engineering-notes-001-m02-remediation-php-run-05869cfab051 Creating 
+ Container engineering-notes-001-m02-remediation-php-run-05869cfab051 Created 
+{
+    "profile": "small",
+    "seed": 42,
+    "dataset": {
+        "revision": "28",
+        "counts": {
+            "categories": 100,
+            "products": 10000,
+            "product_categories": 12490
+        },
+        "sha256": "e36051e0ed8eb01ebf51f594f411d2a3af139835b87a3c6666d4d269ad0056fe"
+    },
+    "revision": "28",
+    "reference_revision": "28",
+    "menu_sha256": "3ffe680d9e9276bc51f7d6079aeeb6bd208b84725f1170747351d5ee9127607b",
+    "menu_bytes": 7572,
+    "reference_byte_equivalent": true,
+    "alternative_sql_byte_equivalent": true,
+    "select_queries": 3,
+    "mysql_com_select_delta": 3,
+    "preliminary_cli_generation_ms": 76.987645,
+    "php_peak_allocated_bytes": 4194304,
+    "memory_limit": "256M"
+}

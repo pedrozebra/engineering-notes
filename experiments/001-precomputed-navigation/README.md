@@ -26,6 +26,7 @@ Correctness and equivalent content must be established before performance compar
 - [Runtime design](docs/runtime-design.md): architecture, SQL alternatives, indexes,
   snapshots, HTTP behavior and official references.
 - [M02 validation](docs/m02-validation.md): actual results and raw diagnostic evidence.
+- [M02 review remediation](docs/m02-review-remediation.md): provenance and revision-header regressions.
 
 ## Setup and reproduction
 
@@ -81,24 +82,35 @@ Responses use `application/json; charset=utf-8` and `Cache-Control: no-store`.
 Unsupported methods return 405; database errors return controlled 503 JSON and
 invalid hierarchies controlled 500 JSON. No runtime cache or fallback exists.
 
-For all three profiles, the following replaces the dedicated synthetic catalog,
-runs the 23 foundation checks (including two generations) and captures diagnostics:
+Capture the actual seed command's JSON output, then pass it to the diagnostic.
+Run this after tests, which replace the catalog. These commands replace only the
+dedicated synthetic catalog; choose `medium` or `large` and another seed as needed:
 
 ```bash
-for profile in small medium large; do
-  docker compose run --rm -e TEST_PROFILE="$profile" php php tests/foundation.php
-  docker compose exec mysql sh -c 'export MYSQL_PWD="$MYSQL_PASSWORD"; mysql -u navigation navigation -e "ANALYZE TABLE categories,products,product_categories"'
-  docker compose run --rm --no-deps php php bin/diagnose-runtime.php "$profile" --plans
-done
+docker compose run --rm -T php php bin/seed.php small 20270101 > /tmp/navigation-generation.json
+docker compose run --rm --no-deps -T php php bin/diagnose-runtime.php - < /tmp/navigation-generation.json
 ```
 
-The diagnostic checks an independently implemented streaming reference, records
-digests and PHP peak memory, counts generation SELECTs, and evaluates both SQL
-alternatives with EXPLAIN / EXPLAIN ANALYZE. It is not a benchmark runner. The
-three-SELECT count excludes its reference/plan queries. Do not run catalog writers
-concurrently with profile diagnostics. Actual observations and limitations are in
-[M02 validation](docs/m02-validation.md). Stop services with `docker compose stop
---timeout 60` when retaining containers and volumes is desired.
+The diagnostic requires the profile, integer seed, revision string, three entity
+counts and logical SHA-256 from `seed.php`; it never assumes the default seed.
+It regenerates the logical stream to verify the claimed seed, then checks the
+persisted digest and revision before and after all diagnostic phases. Runtime,
+reference and digest revisions must agree with the captured generation metadata.
+Stale metadata, mismatched provenance or a committed catalog change cause failure
+without a successful report. Revision detection assumes writers increment the
+revision atomically with every change, as the seed command does. Metadata proves
+consistency with the deterministic generator, not authenticated generation history.
+
+A metadata file accessible inside the container can replace `-`. Append `--plans`
+only when EXPLAIN / EXPLAIN ANALYZE is required; the default run checks both SQL
+results without executing plans. The diagnostic checks an independent streaming
+reference, records digests and PHP peak memory, and counts generation SELECTs.
+It is not a benchmark runner. The three-SELECT count excludes provenance,
+reference and plan queries. Avoid concurrent catalog writers. Historical results
+remain in [M02 validation](docs/m02-validation.md); the focused follow-up and its
+limits are in [M02 review remediation](docs/m02-review-remediation.md).
+Stop services with `docker compose stop --timeout 60` when retaining containers
+and volumes is desired.
 
 ## Working article titles
 

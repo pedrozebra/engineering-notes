@@ -1,0 +1,9 @@
+ Container engineering-notes-001-m02-remediation-php-run-9b58cf97d388 Creating 
+ Container engineering-notes-001-m02-remediation-php-run-9b58cf97d388 Created 
+PHP Fatal error:  Uncaught RuntimeException: Catalog revision/checksum differs from generation metadata in /experiment/tests/DatasetProvenance.php:42
+Stack trace:
+#0 /experiment/tests/DatasetProvenance.php(58): EngineeringNotes\Navigation\Tests\DatasetProvenance->assertCatalog(Array)
+#1 /experiment/bin/diagnose-runtime.php(24): EngineeringNotes\Navigation\Tests\DatasetProvenance->collect(Object(Closure))
+#2 {main}
+  thrown in /experiment/tests/DatasetProvenance.php on line 42
+

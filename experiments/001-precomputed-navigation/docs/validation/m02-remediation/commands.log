@@ -1,0 +1,96 @@
+
+COMMAND [start-date]: date -u --iso-8601=seconds 
+EXIT [start-date]: 0
+
+COMMAND [before-containers]: docker ps -a --format \{\{.ID\}\}\ \{\{.Names\}\}\ \{\{.Status\}\} 
+EXIT [before-containers]: 0
+
+COMMAND [before-volumes]: docker volume ls --format \{\{.Name\}\} 
+EXIT [before-volumes]: 0
+
+COMMAND [before-networks]: docker network ls --format \{\{.ID\}\}\ \{\{.Name\}\} 
+EXIT [before-networks]: 0
+
+COMMAND [image]: docker image inspect engineering-notes-001-m02-validation-php --format \{\{.Id\}\} 
+EXIT [image]: 0
+
+COMMAND [config]: dc config --quiet 
+EXIT [config]: 0
+
+COMMAND [up]: dc up -d --no-build --pull never --wait --wait-timeout 360 
+EXIT [up]: 0
+
+COMMAND [install]: dc run --rm --no-deps -T php composer install --no-interaction --prefer-dist 
+EXIT [install]: 0
+
+COMMAND [composer-validate]: dc run --rm --no-deps -T php composer validate --strict 
+EXIT [composer-validate]: 0
+
+COMMAND [lint]: dc run --rm --no-deps -T php sh -c find\ bin\ src\ public\ tests\ -type\ f\ -name\ \"\*.php\"\ -exec\ php\ -l\ \{\}\ + 
+EXIT [lint]: 0
+
+COMMAND [unit]: dc run --rm --no-deps -T php vendor/bin/phpunit --testsuite unit --testdox 
+EXIT [unit]: 0
+
+COMMAND [integration]: dc run --rm -T php vendor/bin/phpunit --testsuite integration --testdox 
+EXIT [integration]: 0
+
+COMMAND [default-generation]: seed_capture default-generation small 20270101 
+EXIT [default-generation]: 0
+
+COMMAND [default-diagnostic]: diagnose default-generation 
+EXIT [default-diagnostic]: 0
+
+COMMAND [alternate-generation]: seed_capture alternate-generation small 42 
+EXIT [alternate-generation]: 0
+
+COMMAND [alternate-diagnostic]: diagnose alternate-generation 
+EXIT [alternate-diagnostic]: 0
+
+COMMAND [http]: dc run --rm --no-deps -T php php tests/http-smoke.php success 
+EXIT [http]: 0
+
+COMMAND [incorrect-seed]: diagnose forged-seed 
+EXIT [incorrect-seed]: 255
+
+COMMAND [incorrect-revision]: diagnose wrong-revision 
+EXIT [incorrect-revision]: 255
+
+COMMAND [stale-metadata]: diagnose default-generation 
+EXIT [stale-metadata]: 255
+
+COMMAND [services]: dc ps --all 
+EXIT [services]: 0
+
+COMMAND [versions]: dc exec -T php sh -c php\ --version\;\ composer\ --version\;\ vendor/bin/phpunit\ --version 
+EXIT [versions]: 0
+
+COMMAND [mysql-version]: dc exec -T mysql sh -c MYSQL_PWD=\"\$MYSQL_PASSWORD\"\ mysql\ -u\"\$MYSQL_USER\"\ \"\$MYSQL_DATABASE\"\ -Nse\ \"SELECT\ VERSION\(\)\" 
+EXIT [mysql-version]: 0
+
+COMMAND [make-lint]: make lint 
+EXIT [make-lint]: 0
+
+COMMAND [platform]: dc run --rm --no-deps -T php composer check-platform-reqs 
+EXIT [platform]: 0
+
+COMMAND [stop]: dc stop --timeout 60 
+EXIT [stop]: 0
+
+COMMAND [stopped]: dc ps --all 
+EXIT [stopped]: 0
+
+COMMAND [after-containers]: docker ps -a --format \{\{.ID\}\}\ \{\{.Names\}\}\ \{\{.State\}\} 
+EXIT [after-containers]: 0
+
+COMMAND [after-volumes]: docker volume ls --format \{\{.Name\}\} 
+EXIT [after-volumes]: 0
+
+COMMAND [after-networks]: docker network ls --format \{\{.ID\}\}\ \{\{.Name\}\} 
+EXIT [after-networks]: 0
+
+COMMAND [finish-date]: date -u +%FT%TZ 
+EXIT [finish-date]: 0
+
+COMMAND [final-inspect]: docker inspect engineering-notes-001-m02-remediation-mysql-1 engineering-notes-001-m02-remediation-nginx-1 engineering-notes-001-m02-remediation-php-1 engineering-notes-001-m02-remediation-redis-1 --format \{\{.Name\}\}\ image=\{\{.Image\}\}\ state=\{\{.State.Status\}\}\ exit=\{\{.State.ExitCode\}\}\ \{\{range\ .Mounts\}\}\{\{if\ eq\ .Type\ \"volume\"\}\}volume=\{\{.Name\}\}\ \{\{end\}\}\{\{end\}\} 
+EXIT [final-inspect]: 0
