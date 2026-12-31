@@ -1,8 +1,8 @@
 # Roadmap
 
-M00 supplies the documentation foundation for human review. M01-M09 are planned;
-their deliverables below are not implemented. Each milestone needs an explicit
-assignment before work starts. Completion of M00 does not authorize M01.
+M00 is merged. M01 introduces the foundation and is pending owner review and
+runtime validation. M02–M09 remain planned; each milestone needs explicit
+assignment before work starts.
 
 | ID | Milestone | Objective and expected deliverables | Dependencies |
 |---|---|---|---|

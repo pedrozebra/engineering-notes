@@ -1,0 +1,25 @@
+{
+  "categories": [
+    [1, null, "Electronics", "electronics", null, 1, 1],
+    [2, null, "Hidden", "hidden", null, 0, 0],
+    [3, null, "Empty", "empty", null, 1, 2],
+    [4, 1, "Phones", "phones", "/images/phones.webp", 1, 5],
+    [5, 1, "Computers", "computers", null, 1, 5],
+    [6, 4, "Android", "android", null, 1, 1],
+    [7, 6, "Accessories", "accessories", null, 1, 2],
+    [8, 2, "Invisible descendant", "invisible-descendant", null, 1, 1],
+    [9, 1, "Disabled child", "disabled-child", null, 0, 0],
+    [10, 9, "Hidden under child", "hidden-under-child", null, 1, 0],
+    [11, 5, "Unpublished only", "unpublished-only", null, 1, 0]
+  ],
+  "products": [
+    [1, "P1", "Shared", 1, "2027-01-01 00:00:00"],
+    [2, "P2", "Deep", 1, "2027-01-01 00:00:00"],
+    [3, "P3", "Unpublished", 0, "2027-01-01 00:00:00"],
+    [4, "P4", "Hidden only", 1, "2027-01-01 00:00:00"],
+    [5, "P5", "Direct", 1, "2027-01-01 00:00:00"],
+    [6, "P6", "Other hidden only", 1, "2027-01-01 00:00:00"],
+    [7, "P7", "Unassigned", 1, "2027-01-01 00:00:00"]
+  ],
+  "associations": [[1,1],[1,4],[1,5],[2,7],[3,11],[4,8],[5,1],[6,10]]
+}
